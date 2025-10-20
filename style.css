@@ -1,0 +1,147 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    margin-top: 0;
+    line-height: 1.6;
+    min-height: 1000px;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url('images/background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Добавьте это! */
+    z-index: -1;
+    animation: background_appearance 5s linear;
+    animation-play-state: paused;
+}
+
+
+.card {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px gray;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 {
+    margin: 0 0 20px;
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: rgb(255, 66, 66);
+    color: white;
+    padding: 15px 12px;
+    border-radius: 10px;
+    transition: all 0.5s ease;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: rgb(255, 5, 5);
+    transform: scale(1.1);
+}
+
+#check {
+    display: none;
+}
+
+.message {
+    opacity: 1;
+}
+
+.message p {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s;
+}
+
+#check:checked ~ .message p {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+#check:checked ~ .confetti img {
+    animation-play-state: running;
+}
+
+#check:checked ~ .background-image {
+    animation-play-state: running;
+}
+
+.confetti {
+    position: fixed; /* Меняем на fixed */
+    top: 0;
+    left: 0;
+    width: 100vw; /* 100% ширины окна */
+    height: 100vh; /* 100% высоты окна */
+    pointer-events: none;
+}
+
+.confetti img {
+    position: absolute; 
+    width: 100px;
+    top: -200px;
+    opacity: 0;
+    animation: fall 3s 3 linear;
+    animation-play-state: paused;
+}
+
+
+.confetti img:nth-child(1) { left: 8%; animation-delay: 0.6s; animation-duration: 4.5s; }
+.confetti img:nth-child(2) { left: 22%; animation-delay: 0.9s; animation-duration: 5.2s; }
+.confetti img:nth-child(3) { left: 38%; animation-delay: 0.7s; animation-duration: 4.8s; }
+.confetti img:nth-child(4) { left: 52%; animation-delay: 1.2s; animation-duration: 5.5s; }
+.confetti img:nth-child(5) { left: 67%; animation-delay: 0.9s; animation-duration: 4.7s; }
+.confetti img:nth-child(6) { left: 81%; animation-delay: 1.5s; animation-duration: 5.1s; }
+.confetti img:nth-child(7) { left: 12%; animation-delay: 1.8s; animation-duration: 4.9s; }
+.confetti img:nth-child(8) { left: 45%; animation-delay: 2.1s; animation-duration: 5.3s; }
+.confetti img:nth-child(9) { left: 73%; animation-delay: 1.3s; animation-duration: 4.6s; }
+.confetti img:nth-child(10) { left: 90%; animation-delay: 2.4s; animation-duration: 5.4s; }
+
+@keyframes fall {
+    from {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(500px);
+        opacity: 0;
+    }
+}
+
+@keyframes background_appearance {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
